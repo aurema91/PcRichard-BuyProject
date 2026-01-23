@@ -15,13 +15,17 @@ class TestPcRichBuyP:
         cls.driver.get(Url.url)
         cls.PcRichBPMethods = PcRichBPMethods(cls.driver)
 
-    def test_digital_price_is_displayed(self):
-        self.PcRichBPMethods.digital_price_displayed()
-        assert self.PcRichBPMethods.digital_price_displayed() is True
+    def test_is_prices_displayed(self):
+        self.PcRichBPMethods.hover_over_menu()
+        self.PcRichBPMethods.hover_over_video_games_toys_menu()
+        self.PcRichBPMethods.hover_over_gaming_accessories_menu()
+        self.PcRichBPMethods.click_on_video_games_consoles_button()
+        self.PcRichBPMethods.click_on_compare_physical_console_button()
+        self.PcRichBPMethods.click_on_compare_digital_console_button()
+        self.PcRichBPMethods.click_on_compare_ready_button()
+        assert self.PcRichBPMethods.is_physical_price_displayed() == True
+        assert self.PcRichBPMethods.is_digital_price_displayed() == True
 
-    def test_physical_price_is_displayed(self):
-        self.PcRichBPMethods.physical_price_displayed()
-        assert self.PcRichBPMethods.physical_price_displayed() is True
 
     @classmethod
     def teardown_class(cls):
